@@ -91,22 +91,25 @@ informative:
 --- abstract
 
 This document follows up on the Internet measurements reported
-in RFC 7872.  It examines how often IPv6 packets carrying different
-extension headers elicited replies from the destination network
-and where packets may have been dropped.  Drops in transit are of
-particular interest because one forwarding restriction can affect
-many downstream networks.
+in RFC 7872.  It examines how the reachability of IPv6 packets
+varies with extension header type and length.  For possible drops
+in transit, it identifies candidate networks and estimates the
+number of downstream customer networks each serves.
 
-In 2026, measurements from three sites covered 47 header variants
-on paths through 4,091 intermediate autonomous systems.  Even with
-the shortest Hop-by-Hop Options header, reachability was below
-35%.  For Destination Options, Routing Headers, and Authentication
-Headers, reachability fell sharply as the headers grew longer.
-On paths from France and the United States, a small group of large
-transit providers repeatedly appeared among the possible locations
-of these losses.  Controlled comparisons showed that changing an
-option could restore reachability on some paths.  They also found
-evidence of length limits shared by several header types.
+In 2026, three sites tested 47 header variants on paths through
+4,091 intermediate autonomous systems.  With an 8-octet Hop-by-Hop
+Options header, the destination network replied for 0% to 34.9%
+of targets, depending on the site and protocol.  For selected
+variants measured from France and the United States, downstream
+customer estimates were available for 952,173 observations.
+In 55% of these observations, all candidate networks belonged
+to a set of 14 transit providers.
+
+In follow-up tests, responses varied with the Option Type at a
+fixed header length.  For 49 of 60 selected targets, replies from
+the destination network ceased between the same two lengths for
+Destination Options, the Authentication Header, and Routing
+Types 4 and 127.
 
 --- middle
 
@@ -115,27 +118,26 @@ evidence of length limits shared by several header types.
 IPv6 extension headers support functions such as fragmentation
 and routing {{RFC8200}}.  Use of these functions depends on both
 the endpoints and the networks that forward packets between them.
-For example, two hosts may exchange unfragmented packets
-successfully even though a router along the path discards every
-packet that carries a Fragment header.
+For example, a router may forward unfragmented IPv6 packets and
+discard packets carrying a Fragment header on the same path.
 
 {{RFC7872}} examined how often packets carrying IPv6 extension
 headers were dropped on the Internet and where the drops occurred.
 Its measurements in 2014 and 2015 covered paths to public web,
 mail, and name servers.  Across the server populations tested,
 reported drop rates ranged from 28% to 55% for fragmented packets.
-Even with headers only eight octets long, the rates ranged from
-11% to 21% for Destination Options and from 39% to 54% for
-Hop-by-Hop Options.
+For packets with an 8-octet extension header, the reported rates
+ranged from 11% to 21% for Destination Options and from 39% to 54%
+for Hop-by-Hop Options.
 
 The study also estimated what fraction of the drops occurred
-outside the destination autonomous system (AS).  A destination
-AS can change its own filtering policy to admit traffic to its
-services.  A restriction in a transit network, however, can
-prevent delivery to many destination ASes, including those that
-would accept the packets.  Subsequent work described how limits
-on header processing can lead to such drops {{RFC9098}} and
-provided guidance on filtering in transit {{RFC9288}}.
+outside the destination autonomous system (AS).  A filtering
+rule in the destination AS can affect access to services in
+that AS.  A rule in a transit AS can apply to traffic for
+multiple destination ASes, each with its own filtering policy.
+Subsequent work described how limits on header processing can
+lead to packet drops {{RFC9098}} and provided guidance on
+filtering in transit {{RFC9288}}.
 
 {{RFC7872}} documented its methods so that the Internet community
 could repeat the measurements over time.  This document revisits
@@ -143,20 +145,18 @@ the same questions with measurements made in 2026 and extends
 the earlier work in two respects.
 
 First, it examines the potential impact of drops in transit.
-Many destinations may share a transit provider, so a high drop
-rate alone says little about how many networks are involved.
-The 2026 survey selected paths through a wide range of intermediate
-ASes.  The analysis examines which ASes recur as possible locations
-of loss and estimates how many downstream networks each may serve.
+The survey selected targets on paths through different intermediate
+ASes.  Where replies and reference paths indicated possible
+locations of loss, the analysis estimated the number of downstream
+customer networks served by each candidate transit AS.
 
-Second, it examines which characteristics of a packet affect
-reachability.  The earlier tests of Hop-by-Hop Options and
-Destination Options used only 8-octet headers containing padding.
-The 2026 survey covers a wider range of header types and lengths.
-Controlled comparisons examine how replies vary with fragmentation,
-Routing Type, and the options carried in a header.  They also
-examine whether different header types encounter a common length
-limit on a given path.
+Second, it examines how reachability varies with packet
+construction.  The earlier tests of Hop-by-Hop Options and
+Destination Options used 8-octet headers containing padding.
+The 2026 survey tested both headers at eight lengths from 8 to
+1,024 octets.  Controlled comparisons examined how replies varied
+with fragmentation, Routing Type, and Option Type, and whether
+replies ceased at the same lengths for different header types.
 
 # Measurement Overview {#survey}
 
@@ -173,9 +173,9 @@ addresses traversed 4,091 intermediate ASes and reached 18,296
 destination ASes.
 
 On 24 September, each site tested the selected targets with
-47 variants of IPv6 extension headers.  A variant is a particular
-combination of header type, length, and field values.  A case
-refers to one target tested from one site with one protocol.
+47 variants of IPv6 extension headers.  Each variant specifies a
+header type, length, and set of field values.  A case refers to
+one target tested from one site with one protocol.
 
 To distinguish the effect of an extension header from that of
 packet size, the survey included two kinds of control packets.
@@ -216,9 +216,9 @@ number of octets added to the baseline packet.
 {: #rates title="Destination AS Reachability for Selected Probes (%)"}
 
 The two 8-octet headers carried the same PadN option.  At every
-site and with each protocol, DST elicited more replies from
-destination ASes than HBH.  For HBH, the survey recorded no such
-replies at 16 octets and only eight across all larger sizes tested.
+site and with each protocol, reachability was higher for DST than
+for HBH.  For HBH, the survey recorded no destination AS replies
+at 16 octets and eight across all larger sizes tested.
 
 For both DST and the Authentication Header (AH), the largest
 decrease in reachability between successive sizes tested occurred
@@ -229,8 +229,9 @@ from 27.4 to 74.5 percentage points.
 
 For DST and AH of 256 octets or more and Routing Types 4 and 127
 of 264 octets or more, reachability ranged from 22.8% to 35.8%
-from France and the United States.  It was below 0.004% from China,
-where few probes elicited replies from beyond the source AS.
+from France and the United States.  At the site in China,
+reachability was below 0.004% for these variants.  All mapped
+reply addresses for these probes belonged to the source AS.
 Across all three sites, reachability for packets of the same
 length without extension headers ranged from 91.9% to 97.2%.
 
@@ -250,12 +251,12 @@ the survey.  Where the local sequence of networks agrees, it
 uses the reply and the neighboring hops to identify candidate
 ASes for the loss ({{inference}}).
 
-For 4,515,745 observations (15.78% of the 28,613,631), the evidence
-sufficed to identify candidate ASes and estimate the number of
-networks each might serve in transit.  The analysis counted the
-direct and indirect customer ASes of each intermediate AS.  A
-source or destination AS contributed zero to this count because
-it was an endpoint of the path ({{providers}}).
+For 4,515,745 observations (15.78% of the 28,613,631), the analysis
+identified candidate ASes and obtained customer counts for each
+candidate.  For an intermediate AS, the count includes its direct
+and indirect customer ASes.  The source and destination ASes each
+contribute zero because they are endpoints of the measured path
+({{providers}}).
 
 * At the smallest tested sizes for all headers except HBH, the
   destination AS was a candidate in 50.2% to 95.0% of observations,
@@ -268,18 +269,16 @@ it was an endpoint of the path ({{providers}}).
   observations with customer counts.  In 523,969 (55.03%), the
   lowest customer count was at or above the median for the same
   site, protocol, and variant, and all candidates were network
-  service providers.  These observations pointed to 32 distinct
-  sets of candidates drawn from just 14 providers with 7,171 to
-  56,627 downstream customer ASes each.
+  service providers.  The 32 distinct sets of candidates for
+  these observations comprised 14 providers with 7,171 to 56,627
+  downstream customer ASes each.
 
-## Effects of Packet Construction {#construction}
+## Reachability and Packet Construction {#construction}
 
-To reproduce a loss, an operator needs to know which properties
-of the packet affect forwarding.  The September survey allowed
-a comparison of Routing Types at a fixed length.  Follow-up
-measurements on 3 and 4 November 2026 examined fragment delivery,
-the effects of individual options, and length limits common to
-several header types ({{comparisons}}).
+The September survey compared Routing Types at a fixed header
+length.  Follow-up measurements on 3 and 4 November 2026 compared
+responses to different fragment sizes and Option Types and tested
+several header types at equal lengths ({{comparisons}}).
 
 ### Fragmentation
 
@@ -302,13 +301,15 @@ also differed.
 
 ### Option Type
 
-Changing only the Option Type in a 16-octet Hop-by-Hop Options
-header had different effects on two groups of paths.  Where 8-octet
-HBH had reached the destination AS, replacing PadN with an
-experimental option restored replies from that AS in 59 cases.
-Where 8-octet HBH had also failed, the change elicited replies
-only from intermediate routers in 51 cases.  For 256-octet DST,
-the destination AS remained unresponsive in 82 of 87 cases.
+The tests compared PadN and an experimental Option Type in a
+16-octet HBH header, keeping the option data unchanged.  In 59
+cases, the destination AS replied to 8-octet HBH and to 16-octet
+HBH with the experimental option.  In 51 other cases, both probes
+elicited replies only from intermediate routers.  In both groups,
+16-octet HBH with PadN elicited no reply.
+
+For 256-octet DST, neither Option Type elicited a destination AS
+reply in 82 of 87 cases.
 
 ### Comparing Header Types at Equal Lengths {#lengths}
 
@@ -322,12 +323,13 @@ such replies at 168 octets and none did at 184 octets.  The
 controls of equal packet length continued to elicit replies from
 the destination AS.
 
-A limit on the inspection depth of the forwarding hardware could
-explain this pattern ({{Section 6 of RFC9098}}).  At each tested
-length, the upper-layer header began at the same offset in all
-four variants.  Lengthening the extension header moved it farther
-into the packet, while padding the control left it in place.
-A router may discard a packet if a field needed for a forwarding
+At each tested length, the upper-layer header began at the same
+offset in all four variants.  Lengthening the extension header
+moved the upper-layer header farther into the packet.  Adding
+padding to the control left that offset unchanged.  The observed
+intervals are consistent with a limit on the inspection depth of
+the forwarding hardware.  As described in {{Section 6 of RFC9098}},
+a router may discard a packet if a field needed for a forwarding
 decision lies beyond the portion of the packet available to its
 lookup engine.
 
@@ -335,26 +337,24 @@ lookup engine.
 
 {{RFC9288}} advises intermediate systems to permit packets carrying
 Destination Options, AH, or any of the Routing Types tested here.
-The results in {{reachability}} show why it is useful to test the
-header lengths used by an application.  For HBH, {{RFC9288}}
-distinguishes forwarding on the fast path from processing on the
-slow path, where legacy devices may rate-limit or discard packets.
+For HBH, the guidance distinguishes forwarding on the fast path
+from processing on the slow path, where legacy devices may
+rate-limit or discard packets.
 
-When several header types lose reachability over the same length
-interval ({{lengths}}), operators can check how far the forwarding
-hardware inspects each packet and whether the device is configured
-to discard packets when it reaches that limit
-({{Section 3.1 of RFC9288}}).  For HBH and DST, varying the Option
-Type at a fixed header length can also help identify restrictions
-on specific options.
+The intervals in {{lengths}} refer to extension header lengths.
+The number of octets a device needs to inspect also depends on
+the position of the field used in the forwarding decision.
+{{Section 3.1 of RFC9288}} describes a configuration option that
+determines whether a device discards packets when it reaches
+its inspection limit.
 
 A reply from an intermediate router establishes that a probe reached
 that router.  A missing reply may reflect packet loss, suppression
 of the reply, or loss on the return path.  Routing changes and load
 balancing can also cause probes with and without extension headers
-to follow different paths.  The candidate ASes indicate where to
-seek corroborating evidence, such as interface counters or packet
-captures.
+to follow different paths.  Interface counters or packet captures
+from a candidate AS can provide additional evidence about the
+location of a drop.
 
 # Security Considerations
 
@@ -386,9 +386,8 @@ hop.  The survey grouped paths by the sequence of ASes and Internet
 exchange points up to the first reply from the destination AS.
 It omitted unmapped hops and collapsed consecutive occurrences of
 the same network.  For each sequence, it retained up to three
-targets, preferring paths with a higher fraction of mapped hops.
-This sampling favors coverage of intermediate ASes.
-The reported percentages describe the selected targets.
+targets, giving priority to paths with a higher fraction of mapped
+hops.  The reported percentages describe the selected targets.
 
 ## Probes and Responses
 
