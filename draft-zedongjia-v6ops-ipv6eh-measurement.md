@@ -90,67 +90,118 @@ informative:
 
 --- abstract
 
-This document reports measurements of IPv6 packets with extension
-headers sent from three sites to 678,865 addresses.  Depending on
-the site and protocol, packets with an 8-octet Destination Options
-header elicited replies from the destination autonomous system (AS)
-for 87.9% to 93.5% of targets.  For an 8-octet Hop-by-Hop Options
-header, the corresponding range was 0% to 34.9%.  For some targets,
-replies from the destination AS ceased between the same two tested
-lengths for several header types.  This document also examines
-where loss may have occurred and how a restriction in transit
-could affect multiple downstream networks.
+This document follows up on the Internet measurements reported
+in RFC 7872.  It examines how often IPv6 packets carrying different
+extension headers elicited replies from the destination network
+and where packets may have been dropped.  Drops in transit are of
+particular interest because one forwarding restriction can affect
+many downstream networks.
+
+In 2026, measurements from three sites covered 47 header variants
+on paths through 4,091 intermediate autonomous systems.  Even with
+the shortest Hop-by-Hop Options header, reachability was below
+35%.  For Destination Options, Routing Headers, and Authentication
+Headers, reachability fell sharply as the headers grew longer.
+On paths from France and the United States, a small group of large
+transit providers repeatedly appeared among the possible locations
+of these losses.  Controlled comparisons showed that changing an
+option could restore reachability on some paths.  They also found
+evidence of length limits shared by several header types.
 
 --- middle
 
 # Introduction
 
-Two hosts may support an IPv6 extension header and still be unable
-to exchange packets that carry it.  A single transit network that
-discards such packets can affect access to destinations in many
-other networks.  For operators, both the type of packet affected
-and the location of the loss matter.
+IPv6 extension headers support functions such as fragmentation
+and routing {{RFC8200}}.  Use of these functions depends on both
+the endpoints and the networks that forward packets between them.
+For example, two hosts may exchange unfragmented packets
+successfully even though a router along the path discards every
+packet that carries a Fragment header.
 
-{{RFC7872}} reported measurements of packet loss for several IPv6
-extension headers.  {{RFC9098}} discusses operational constraints on
-processing such packets, and {{RFC9288}} gives guidance on filtering
-them in transit.  This document reports observations from a survey in
-September 2026 and follow-up measurements in November 2026.  The
-survey selected paths to cover a wide range of intermediate autonomous
-systems (ASes).
+{{RFC7872}} examined how often packets carrying IPv6 extension
+headers were dropped on the Internet and where the drops occurred.
+Its measurements in 2014 and 2015 covered paths to public web,
+mail, and name servers.  Across the server populations tested,
+reported drop rates ranged from 28% to 55% for fragmented packets.
+Even with headers only eight octets long, the rates ranged from
+11% to 21% for Destination Options and from 39% to 54% for
+Hop-by-Hop Options.
+
+The study also estimated what fraction of the drops occurred
+outside the destination autonomous system (AS).  A destination
+AS can change its own filtering policy to admit traffic to its
+services.  A restriction in a transit network, however, can
+prevent delivery to many destination ASes, including those that
+would accept the packets.  Subsequent work described how limits
+on header processing can lead to such drops {{RFC9098}} and
+provided guidance on filtering in transit {{RFC9288}}.
+
+{{RFC7872}} documented its methods so that the Internet community
+could repeat the measurements over time.  This document revisits
+the same questions with measurements made in 2026 and extends
+the earlier work in two respects.
+
+First, it examines the potential impact of drops in transit.
+Many destinations may share a transit provider, so a high drop
+rate alone says little about how many networks are involved.
+The 2026 survey selected paths through a wide range of intermediate
+ASes.  The analysis examines which ASes recur as possible locations
+of loss and estimates how many downstream networks each may serve.
+
+Second, it examines which characteristics of a packet affect
+reachability.  The earlier tests of Hop-by-Hop Options and
+Destination Options used only 8-octet headers containing padding.
+The 2026 survey covers a wider range of header types and lengths.
+Controlled comparisons examine how replies vary with fragmentation,
+Routing Type, and the options carried in a header.  They also
+examine whether different header types encounter a common length
+limit on a given path.
 
 # Measurement Overview {#survey}
 
-On 24 September 2026, sites in China, France, and the United States
-sent ICMPv6 Echo Requests, TCP SYNs to port 22, and UDP datagrams
-to port 161.  Traceroutes without extension headers to the 678,865
-selected addresses covered 18,296 destination ASes and 4,091
-intermediate ASes.
+The September 2026 survey used three sites, one each in China,
+France, and the United States.  Each site used ICMPv6 Echo
+Requests, TCP SYNs to port 22, and UDP datagrams to port 161.
 
-For each combination of site and protocol, the survey tested the
-same targets with 47 variants of IPv6 extension headers.  The
-variants differed in header type, length, or field values.  Probes
-without extension headers established a baseline.  Where applicable,
-additional probes without extension headers carried extra payload to
-match the total packet length ({{details}}).
+For each protocol, the site first collected traceroutes without
+extension headers.  Retaining up to three targets for each
+distinct sequence of networks limited repeated measurements of
+the same paths while preserving coverage of intermediate ASes
+({{details}}).  The reference paths to the 678,865 selected
+addresses traversed 4,091 intermediate ASes and reached 18,296
+destination ASes.
 
-Each combination of target, site, and protocol constitutes one case.
-The 1,270,202 cases yielded 59,699,494 observations across the 47
-variants, plus one observation per case for each control.
-For a given site, protocol, and probe, reachability is the percentage
-of selected targets for which the recorded reply came from the
-destination AS.  This includes ICMPv6 errors from routers in that
-AS.  Such a reply establishes that the probe reached the AS.
-Delivery to the host and successful use of a service require
-further evidence.
+On 24 September, each site tested the selected targets with
+47 variants of IPv6 extension headers.  A variant is a particular
+combination of header type, length, and field values.  A case
+refers to one target tested from one site with one protocol.
+
+To distinguish the effect of an extension header from that of
+packet size, the survey included two kinds of control packets.
+An ordinary packet without extension headers established baseline
+reachability.  Where applicable, a second control carried extra
+payload in place of the extension header so that the total packet
+length was the same ({{details}}).
+
+To assess forwarding in transit, the survey counted a reply from
+any address in the destination AS as evidence that the packet
+had reached that AS.  This includes ICMPv6 errors from routers
+in the AS.  For each site, protocol, and variant or control,
+reachability is the percentage of selected targets for which the
+survey recorded such a reply.  Since the target populations and
+criteria for reachability differ from those in {{RFC7872}}, the
+comparisons below use the controls from the 2026 survey.
 
 # Observations
 
 ## Header Type and Length {#reachability}
 
-{{rates}} gives the range across the three sites for each protocol.
-HBH denotes Hop-by-Hop Options and DST denotes Destination Options.
-The number is the header length in octets or, for a control, the
+{{rates}} compares Hop-by-Hop Options (HBH) and Destination Options
+(DST) at the 8-octet length used in {{RFC7872}}.  It also shows
+how reachability changed as the DST header grew.  Each column
+gives the range across the three sites.  The number after a probe
+name gives the header length in octets or, for a control, the
 number of octets added to the baseline packet.
 
 | Probe       | ICMPv6        | TCP           | UDP           |
@@ -183,22 +234,28 @@ where few probes elicited replies from beyond the source AS.
 Across all three sites, reachability for packets of the same
 length without extension headers ranged from 91.9% to 97.2%.
 
-## Possible Locations of Packet Loss {#scope}
+## Possible Locations of Loss and Downstream Impact {#scope}
 
-In 28,613,631 observations, the destination AS replied to the
-applicable controls but not to the probe with an extension header.
-In 52.21% of these observations, that probe elicited no reply at
-all.  For the remainder, the analysis compared the last reply with
-traceroutes collected before and after the survey.  For example,
-if the last responding router and the next hop on both reference
-paths belonged to different ASes, both ASes could be candidates
-for the loss ({{inference}}).
+To investigate where packets might have been dropped, the analysis
+focused on targets for which the controls reached the destination
+AS and the probe with an extension header elicited no reply from
+that AS.  Of the 28,613,631 observations meeting these conditions,
+52.21% elicited no reply at all.
 
-For 4,515,745 observations (15.78% of the 28,613,631), the data
-sufficed to identify candidates and count their downstream customer
-ASes.  These counts indicate how many networks might depend on a
-provider for transit.  The results depend on the header and its
-length.
+When the last reply is an ICMPv6 Time Exceeded message, the
+responding router and its next hop are both possible locations
+of loss ({{Appendix B.1 of RFC7872}}).  The present analysis
+compares the last reply with traceroutes taken before and after
+the survey.  Where the local sequence of networks agrees, it
+uses the reply and the neighboring hops to identify candidate
+ASes for the loss ({{inference}}).
+
+For 4,515,745 observations (15.78% of the 28,613,631), the evidence
+sufficed to identify candidate ASes and estimate the number of
+networks each might serve in transit.  The analysis counted the
+direct and indirect customer ASes of each intermediate AS.  A
+source or destination AS contributed zero to this count because
+it was an endpoint of the path ({{providers}}).
 
 * At the smallest tested sizes for all headers except HBH, the
   destination AS was a candidate in 50.2% to 95.0% of observations,
@@ -217,9 +274,12 @@ length.
 
 ## Effects of Packet Construction {#construction}
 
-The Routing Header comparison uses the September survey.  The other
-comparisons use measurements repeated on selected paths on 3 and
-4 November 2026 ({{comparisons}}).
+To reproduce a loss, an operator needs to know which properties
+of the packet affect forwarding.  The September survey allowed
+a comparison of Routing Types at a fixed length.  Follow-up
+measurements on 3 and 4 November 2026 examined fragment delivery,
+the effects of individual options, and length limits common to
+several header types ({{comparisons}}).
 
 ### Fragmentation
 
@@ -332,6 +392,8 @@ The reported percentages describe the selected targets.
 
 ## Probes and Responses
 
+The 1,270,202 cases yielded 59,699,494 observations across the
+47 variants, in addition to the controls.
 {{headers}} gives the smallest size in octets and the number of
 sizes tested for each row.  The last column gives the range of
 reachability percentages at that smallest size across the nine
