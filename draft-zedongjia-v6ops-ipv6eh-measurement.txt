@@ -383,9 +383,11 @@ Table of Contents
 
 7.2.  Informative References
 
-   [6Travel]  Jia, Z., "6Travel: A Tool for Large-scale IPv6 Signal-
-              Oriented Measurement", 2026,
-              <https://github.com/ZedongJia/6Travel>.
+   [6Travel]  Jia, Z., He, L., Gai, L., Cheng, D., Wei, C., Guo, K.,
+              Liu, C., Zhang, S., and Y. Liu, "How IPv6 Extension
+              Headers Behave in the Wild: Filtering, Bypass Surfaces,
+              and Device Fingerprints", Accepted for presentation at
+              IEEE INFOCOM 2027, Honolulu, HI, USA, May 2027.
 
    [CAIDA]    CAIDA, "The CAIDA AS Relationships Dataset", 1 September
               2026, <https://www.caida.org/catalog/datasets/as-
@@ -515,19 +517,22 @@ A.2.  Probes and Responses
    The corresponding control was therefore longer.  These probes
    measured forwarding without establishing IPsec security associations.
 
-   The survey used 6Travel [6Travel] to vary the IPv6 Hop Limit
-   [RFC8200].  It held the Flow Label, source port or ICMPv6 identifier,
-   and upper-layer checksum fixed within a comparison.  Starting at 30,
-   it searched Hop Limits from 1 through 30, allowing five seconds for a
-   reply at each value tested.  Fragment reassembly timeouts were
-   excluded [RFC4443].  The search stopped on a reply other than ICMPv6
-   Time Exceeded in transit.  Otherwise, it recorded the Time Exceeded
-   reply at the highest responding Hop Limit, or silence if no reply
-   arrived.
+   The survey used the measurement tool described in [6Travel] to vary
+   the IPv6 Hop Limit [RFC8200].  It held the Flow Label, source port or
+   ICMPv6 identifier, and upper-layer checksum fixed within a
+   comparison.  Starting at 30, it searched Hop Limits from 1 through
+   30, allowing five seconds for a reply at each value tested.  Fragment
+   reassembly timeouts were excluded [RFC4443].  The search stopped on a
+   reply other than ICMPv6 Time Exceeded in transit.  Otherwise, it
+   recorded the Time Exceeded reply at the highest responding Hop Limit,
+   or silence if no reply arrived.
 
    The survey interleaved probes and controls, with at least one second
    between probes to the same target.  A project web page provided
    contact and opt-out information [RFC9511].
+
+   The 6Travel source code (https://github.com/ZedongJia/6Travel) is
+   available on GitHub.
 
 Appendix B.  Estimating Where Loss May Have Occurred
 

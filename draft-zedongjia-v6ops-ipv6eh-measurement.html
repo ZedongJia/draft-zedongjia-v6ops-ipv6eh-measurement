@@ -1654,7 +1654,7 @@ attributing a filtering policy to a particular network.<a href="#section-5-1" cl
 <dl class="references">
 <dt id="SixTravel">[6Travel]</dt>
         <dd>
-<span class="refAuthor">Jia, Z.</span>, <span class="refTitle">"6Travel: A Tool for Large-scale IPv6 Signal-Oriented Measurement"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://github.com/ZedongJia/6Travel">https://github.com/ZedongJia/6Travel</a>&gt;</span>. </dd>
+<span class="refAuthor">Jia, Z.</span>, <span class="refAuthor">He, L.</span>, <span class="refAuthor">Gai, L.</span>, <span class="refAuthor">Cheng, D.</span>, <span class="refAuthor">Wei, C.</span>, <span class="refAuthor">Guo, K.</span>, <span class="refAuthor">Liu, C.</span>, <span class="refAuthor">Zhang, S.</span>, and <span class="refAuthor">Y. Liu</span>, <span class="refTitle">"How IPv6 Extension Headers Behave in the Wild: Filtering, Bypass Surfaces, and Device Fingerprints"</span>, <span class="refContent">Accepted for presentation at IEEE INFOCOM 2027, Honolulu, HI, USA</span>, <time datetime="2027-05" class="refDate">May 2027</time>. </dd>
 <dd class="break"></dd>
 <dt id="CAIDA">[CAIDA]</dt>
         <dd>
@@ -1853,18 +1853,21 @@ Authentication Header used synthetic authentication data.  The
 nominal ESP size included the upper-layer probe and opaque filler.
 The corresponding control was therefore longer.  These probes
 measured forwarding without establishing IPsec security associations.<a href="#appendix-A.2-4" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-5">The survey used 6Travel <span>[<a href="#SixTravel" class="cite xref">6Travel</a>]</span> to vary the IPv6 Hop Limit
-<span>[<a href="#RFC8200" class="cite xref">RFC8200</a>]</span>.  It held the Flow Label, source port or ICMPv6
-identifier, and upper-layer checksum fixed within a comparison.
-Starting at 30, it searched Hop Limits from 1 through 30, allowing
-five seconds for a reply at each value tested.  Fragment reassembly
-timeouts were excluded <span>[<a href="#RFC4443" class="cite xref">RFC4443</a>]</span>.  The search stopped on a reply
+<p id="appendix-A.2-5">The survey used the measurement tool described in <span>[<a href="#SixTravel" class="cite xref">6Travel</a>]</span>
+to vary the IPv6 Hop Limit <span>[<a href="#RFC8200" class="cite xref">RFC8200</a>]</span>.  It held the Flow Label,
+source port or ICMPv6 identifier, and upper-layer checksum fixed
+within a comparison.  Starting at 30, it searched Hop Limits
+from 1 through 30, allowing five seconds for a reply at each
+value tested.  Fragment reassembly timeouts were excluded
+<span>[<a href="#RFC4443" class="cite xref">RFC4443</a>]</span>.  The search stopped on a reply
 other than ICMPv6 Time Exceeded in transit.  Otherwise, it recorded
 the Time Exceeded reply at the highest responding Hop Limit, or
 silence if no reply arrived.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
 <p id="appendix-A.2-6">The survey interleaved probes and controls, with at least one
 second between probes to the same target.  A project web page
 provided contact and opt-out information <span>[<a href="#RFC9511" class="cite xref">RFC9511</a>]</span>.<a href="#appendix-A.2-6" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-7">The <a href="https://github.com/ZedongJia/6Travel">6Travel source code</a>
+is available on GitHub.<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
