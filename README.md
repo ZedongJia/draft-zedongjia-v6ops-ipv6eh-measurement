@@ -1,31 +1,26 @@
-<!-- regenerate: on (set to off if you edit this file) -->
+<!-- regenerate: off -->
 
-# Observations on the Reachability and Evasion of Packets with IPv6 Extension Headers on the Internet
+# Observations on the Reachability of IPv6 Packets with Extension Headers
 
-This is the working area for the individual Internet-Draft, "Observations on the Reachability and Evasion of Packets with IPv6 Extension Headers on the Internet".
+This repository contains the [source of the individual Internet-Draft](draft-zedongjia-v6ops-ipv6eh-measurement.md)
+`draft-zedongjia-v6ops-ipv6eh-measurement`, prepared for discussion in
+the IETF IPv6 Operations (v6ops) working group.
 
-* [Editor's Copy](https://ZedongJia.github.io/draft-zedongjia-v6ops-ipv6eh-measurement/#go.draft-zedongjia-v6ops-ipv6eh-measurement.html)
-* [Datatracker Page](https://datatracker.ietf.org/doc/draft-zedongjia-v6ops-ipv6eh-measurement)
-* [Individual Draft](https://datatracker.ietf.org/doc/html/draft-zedongjia-v6ops-ipv6eh-measurement)
-* [Compare Editor's Copy to Individual Draft](https://ZedongJia.github.io/draft-zedongjia-v6ops-ipv6eh-measurement/#go.draft-zedongjia-v6ops-ipv6eh-measurement.diff)
+The working revision (`-02`) reports the September 2026 EHReach survey
+and November follow-up measurements. It compares destination AS
+reachability for 47 IPv6 extension header variants and describes where
+loss may have occurred. The appendices document the sample, the probes
+sent with [6Travel](https://github.com/ZedongJia/6Travel), and the
+assumptions behind the analysis.
 
+[Editor's copy](https://zedongjia.github.io/draft-zedongjia-v6ops-ipv6eh-measurement/draft-zedongjia-v6ops-ipv6eh-measurement.html)
+· [Submitted revisions](https://datatracker.ietf.org/doc/draft-zedongjia-v6ops-ipv6eh-measurement/)
+· [Contributing](CONTRIBUTING.md)
 
-## Contributing
+## Building the draft
 
-See the
-[guidelines for contributions](https://github.com/ZedongJia/draft-zedongjia-v6ops-ipv6eh-measurement/blob/main/CONTRIBUTING.md).
-
-The contributing file also has tips on how to make contributions, if you
-don't already know how to do that.
-
-## Command Line Usage
-
-Formatted text and HTML versions of the draft can be built using `make`.
-
-```sh
-$ make
-```
-
-Command line usage requires that you have the necessary software installed.  See
-[the instructions](https://github.com/martinthomson/i-d-template/blob/main/doc/SETUP.md).
-
+With the [I-D template dependencies](https://github.com/martinthomson/i-d-template/blob/main/doc/SETUP.md)
+installed, run `make` for the editor's text and HTML copies. Run
+`make next` for the next numbered XML and text files in `versioned/`.
+The build derives the revision from the Git tags and replaces
+`-latest` in the source.
