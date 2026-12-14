@@ -52,11 +52,19 @@ informative:
   RFC9511:
   SixTravel:
     display: 6Travel
-    title: "6Travel: A Tool for Large-scale IPv6 Signal-Oriented Measurement"
+    title: "How IPv6 Extension Headers Behave in the Wild: Filtering, Bypass Surfaces, and Device Fingerprints"
     author:
       - fullname: Zedong Jia
-    target: https://github.com/ZedongJia/6Travel
-    date: 2026
+      - fullname: Lin He
+      - fullname: Le Gai
+      - fullname: Daguo Cheng
+      - fullname: Chentian Wei
+      - fullname: Kun Guo
+      - fullname: Chenyi Liu
+      - fullname: Shenglin Zhang
+      - fullname: Ying Liu
+    refcontent: "Accepted for presentation at IEEE INFOCOM 2027, Honolulu, HI, USA"
+    date: 2027-05
   Yarrp:
     title: "Yarrp'ing the Internet: Randomized High-Speed Active Topology Discovery"
     author:
@@ -429,12 +437,13 @@ nominal ESP size included the upper-layer probe and opaque filler.
 The corresponding control was therefore longer.  These probes
 measured forwarding without establishing IPsec security associations.
 
-The survey used 6Travel {{SixTravel}} to vary the IPv6 Hop Limit
-{{RFC8200}}.  It held the Flow Label, source port or ICMPv6
-identifier, and upper-layer checksum fixed within a comparison.
-Starting at 30, it searched Hop Limits from 1 through 30, allowing
-five seconds for a reply at each value tested.  Fragment reassembly
-timeouts were excluded {{RFC4443}}.  The search stopped on a reply
+The survey used the measurement tool described in {{SixTravel}}
+to vary the IPv6 Hop Limit {{RFC8200}}.  It held the Flow Label,
+source port or ICMPv6 identifier, and upper-layer checksum fixed
+within a comparison.  Starting at 30, it searched Hop Limits
+from 1 through 30, allowing five seconds for a reply at each
+value tested.  Fragment reassembly timeouts were excluded
+{{RFC4443}}.  The search stopped on a reply
 other than ICMPv6 Time Exceeded in transit.  Otherwise, it recorded
 the Time Exceeded reply at the highest responding Hop Limit, or
 silence if no reply arrived.
@@ -442,6 +451,9 @@ silence if no reply arrived.
 The survey interleaved probes and controls, with at least one
 second between probes to the same target.  A project web page
 provided contact and opt-out information {{RFC9511}}.
+
+The [6Travel source code](https://github.com/ZedongJia/6Travel)
+is available on GitHub.
 
 # Estimating Where Loss May Have Occurred {#inference}
 
