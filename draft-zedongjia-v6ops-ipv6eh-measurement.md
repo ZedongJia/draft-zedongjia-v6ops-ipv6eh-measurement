@@ -63,7 +63,7 @@ informative:
       - fullname: Chenyi Liu
       - fullname: Shenglin Zhang
       - fullname: Ying Liu
-    refcontent: "Accepted for presentation at IEEE INFOCOM 2027, Honolulu, HI, USA"
+    refcontent: "Proceedings of IEEE INFOCOM 2027, Honolulu, HI, USA"
     date: 2027-05
   Yarrp:
     title: "Yarrp'ing the Internet: Randomized High-Speed Active Topology Discovery"
