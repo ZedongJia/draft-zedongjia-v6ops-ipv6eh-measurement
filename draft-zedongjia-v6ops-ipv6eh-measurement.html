@@ -4,31 +4,23 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Observations on the Reachability of IPv6 Packets with Extension Headers</title>
+<title>Observations on the Forwarding of IPv6 Packets with Extension Headers through Intermediate Autonomous Systems</title>
 <meta content="Lin He" name="author">
 <meta content="Zedong Jia" name="author">
 <meta content="Le Gai" name="author">
 <meta content="Shenglin Zhang" name="author">
 <meta content="Ying Liu" name="author">
 <meta content="
-       This document follows up on the Internet measurements reported
-in RFC 7872.  It examines how the reachability of IPv6 packets
-varies with extension header type and length.  For possible drops
-in transit, it identifies candidate networks and estimates the
-number of downstream customer networks each serves. 
-       In 2026, three sites tested 47 header variants on paths through
-4,091 intermediate autonomous systems.  With an 8-octet Hop-by-Hop
-Options header, the destination network replied for 0% to 34.9%
-of targets, depending on the site and protocol.  For selected
-variants measured from France and the United States, downstream
-customer estimates were available for 952,173 observations.
-In 55% of these observations, all candidate networks belonged
-to a set of 14 transit providers. 
-       In follow-up tests, responses varied with the Option Type at a
-fixed header length.  For 49 of 60 selected targets, replies from
-the destination network ceased between the same two lengths for
-Destination Options, the Authentication Header, and Routing
-Types 4 and 127. 
+       The handling of IPv6 extension headers by an intermediate
+autonomous system can affect packet delivery to multiple
+destination networks.  This document follows up on the Internet
+measurements reported in RFC 7872 with measurements made in
+September and November 2026.
+It describes the reachability of IPv6 packets with different
+extension header types, lengths, and field values.  It also
+identifies possible locations of packet loss in transit and
+estimates the number of downstream customer networks served by
+each candidate autonomous system. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="IPv6" name="keyword">
@@ -1064,12 +1056,12 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">IPv6 Extension Header Reachability</td>
+<td class="center">IPv6 Extension Headers in Transit</td>
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">He, et al.</td>
-<td class="center">Expires 17 June 2027</td>
+<td class="center">Expires 19 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1082,12 +1074,12 @@ svg {
 <dd class="internet-draft">draft-zedongjia-v6ops-ipv6eh-measurement-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-14" class="published">14 December 2026</time>
+<time datetime="2026-12-16" class="published">16 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-17">17 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1113,27 +1105,19 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">Observations on the Reachability of IPv6 Packets with Extension Headers</h1>
+<h1 id="title">Observations on the Forwarding of IPv6 Packets with Extension Headers through Intermediate Autonomous Systems</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document follows up on the Internet measurements reported
-in RFC 7872.  It examines how the reachability of IPv6 packets
-varies with extension header type and length.  For possible drops
-in transit, it identifies candidate networks and estimates the
-number of downstream customer networks each serves.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
-<p id="section-abstract-2">In 2026, three sites tested 47 header variants on paths through
-4,091 intermediate autonomous systems.  With an 8-octet Hop-by-Hop
-Options header, the destination network replied for 0% to 34.9%
-of targets, depending on the site and protocol.  For selected
-variants measured from France and the United States, downstream
-customer estimates were available for 952,173 observations.
-In 55% of these observations, all candidate networks belonged
-to a set of 14 transit providers.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
-<p id="section-abstract-3">In follow-up tests, responses varied with the Option Type at a
-fixed header length.  For 49 of 60 selected targets, replies from
-the destination network ceased between the same two lengths for
-Destination Options, the Authentication Header, and Routing
-Types 4 and 127.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">The handling of IPv6 extension headers by an intermediate
+autonomous system can affect packet delivery to multiple
+destination networks.  This document follows up on the Internet
+measurements reported in RFC 7872 with measurements made in
+September and November 2026.
+It describes the reachability of IPv6 packets with different
+extension header types, lengths, and field values.  It also
+identifies possible locations of packet loss in transit and
+estimates the number of downstream customer networks served by
+each candidate autonomous system.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1170,7 +1154,7 @@ Types 4 and 127.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 17 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1203,38 +1187,35 @@ Types 4 and 127.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
             <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
-            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-measurement-overview" class="internal xref">Measurement Overview</a></p>
+            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-reachability-by-extension-h" class="internal xref">Reachability by Extension Header Type and Length</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.1">
+                <p id="section-toc.1-1.2.2.1.1" class="keepWithNext"><a href="#section-2.1" class="auto internal xref">2.1</a>.  <a href="#name-scope-of-the-measurements" class="internal xref">Scope of the Measurements</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.2">
+                <p id="section-toc.1-1.2.2.2.1" class="keepWithNext"><a href="#section-2.2" class="auto internal xref">2.2</a>.  <a href="#name-forwarding-through-intermed" class="internal xref">Forwarding through Intermediate Autonomous Systems</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.3">
+                <p id="section-toc.1-1.2.2.3.1"><a href="#section-2.3" class="auto internal xref">2.3</a>.  <a href="#name-header-lengths-at-which-rep" class="internal xref">Header Lengths at Which Replies Ceased</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.4">
+                <p id="section-toc.1-1.2.2.4.1"><a href="#section-2.4" class="auto internal xref">2.4</a>.  <a href="#name-ipv6-fragments" class="internal xref">IPv6 Fragments</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-observations" class="internal xref">Observations</a></p>
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-extension-header-fields-and" class="internal xref">Extension Header Fields and Reachability</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
-                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-header-type-and-length" class="internal xref">Header Type and Length</a></p>
+                <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-routing-type" class="internal xref">Routing Type</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
-                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-possible-locations-of-loss-" class="internal xref">Possible Locations of Loss and Downstream Impact</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3">
-                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-reachability-and-packet-con" class="internal xref">Reachability and Packet Construction</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3.2.1">
-                    <p id="section-toc.1-1.3.2.3.2.1.1"><a href="#section-3.3.1" class="auto internal xref">3.3.1</a>.  <a href="#name-fragmentation" class="internal xref">Fragmentation</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3.2.2">
-                    <p id="section-toc.1-1.3.2.3.2.2.1"><a href="#section-3.3.2" class="auto internal xref">3.3.2</a>.  <a href="#name-routing-header" class="internal xref">Routing Header</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3.2.3">
-                    <p id="section-toc.1-1.3.2.3.2.3.1"><a href="#section-3.3.3" class="auto internal xref">3.3.3</a>.  <a href="#name-option-type" class="internal xref">Option Type</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3.2.4">
-                    <p id="section-toc.1-1.3.2.3.2.4.1"><a href="#section-3.3.4" class="auto internal xref">3.3.4</a>.  <a href="#name-comparing-header-types-at-e" class="internal xref">Comparing Header Types at Equal Lengths</a></p>
-</li>
-                </ul>
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-option-type" class="internal xref">Option Type</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
-            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-operational-implications" class="internal xref">Operational Implications</a></p>
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-possible-locations-of-loss-" class="internal xref">Possible Locations of Loss and Estimated Customer Counts</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
             <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
@@ -1254,7 +1235,7 @@ Types 4 and 127.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-survey-details" class="internal xref">Survey Details</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-measurement-methodology" class="internal xref">Measurement Methodology</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
                 <p id="section-toc.1-1.8.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-target-selection" class="internal xref">Target Selection</a></p>
@@ -1262,24 +1243,27 @@ Types 4 and 127.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
                 <p id="section-toc.1-1.8.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-probes-and-responses" class="internal xref">Probes and Responses</a></p>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
+                <p id="section-toc.1-1.8.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-comparisons-on-selected-tar" class="internal xref">Comparisons on Selected Targets</a></p>
+</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
             <p id="section-toc.1-1.9.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-estimating-where-loss-may-h" class="internal xref">Estimating Where Loss May Have Occurred</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-candidate-ases" class="internal xref">Candidate ASes</a></p>
+                <p id="section-toc.1-1.9.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-replies-from-intermediate-r" class="internal xref">Replies from Intermediate Routers</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-downstream-customer-counts" class="internal xref">Downstream Customer Counts</a></p>
+                <p id="section-toc.1-1.9.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-candidate-ases" class="internal xref">Candidate ASes</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
+                <p id="section-toc.1-1.9.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-downstream-customer-counts" class="internal xref">Downstream Customer Counts</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-details-of-the-comparisons" class="internal xref">Details of the Comparisons</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1291,95 +1275,77 @@ Types 4 and 127.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
 <p id="section-1-1">IPv6 extension headers support functions such as fragmentation
-and routing <span>[<a href="#RFC8200" class="cite xref">RFC8200</a>]</span>.  Use of these functions depends on both
-the endpoints and the networks that forward packets between them.
-For example, a router may forward unfragmented IPv6 packets and
-discard packets carrying a Fragment header on the same path.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2"><span>[<a href="#RFC7872" class="cite xref">RFC7872</a>]</span> examined how often packets carrying IPv6 extension
-headers were dropped on the Internet and where the drops occurred.
-Its measurements in 2014 and 2015 covered paths to public web,
-mail, and name servers.  Across the server populations tested,
-reported drop rates ranged from 28% to 55% for fragmented packets.
-For packets with an 8-octet extension header, the reported rates
-ranged from 11% to 21% for Destination Options and from 39% to 54%
-for Hop-by-Hop Options.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">The study also estimated what fraction of the drops occurred
-outside the destination autonomous system (AS).  A filtering
-rule in the destination AS can affect access to services in
-that AS.  A rule in a transit AS can apply to traffic for
-multiple destination ASes, each with its own filtering policy.
-Subsequent work described how limits on header processing can
-lead to packet drops <span>[<a href="#RFC9098" class="cite xref">RFC9098</a>]</span> and provided guidance on
-filtering in transit <span>[<a href="#RFC9288" class="cite xref">RFC9288</a>]</span>.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4"><span>[<a href="#RFC7872" class="cite xref">RFC7872</a>]</span> documented its methods so that the Internet community
-could repeat the measurements over time.  This document revisits
-the same questions with measurements made in 2026 and extends
-the earlier work in two respects.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">First, it examines the potential impact of drops in transit.
-The survey selected targets on paths through different intermediate
-ASes.  Where replies and reference paths indicated possible
-locations of loss, the analysis estimated the number of downstream
-customer networks served by each candidate transit AS.<a href="#section-1-5" class="pilcrow">¶</a></p>
-<p id="section-1-6">Second, it examines how reachability varies with packet
-construction.  The earlier tests of Hop-by-Hop Options and
-Destination Options used 8-octet headers containing padding.
-The 2026 survey tested both headers at eight lengths from 8 to
-1,024 octets.  Controlled comparisons examined how replies varied
-with fragmentation, Routing Type, and Option Type, and whether
-replies ceased at the same lengths for different header types.<a href="#section-1-6" class="pilcrow">¶</a></p>
+and routing <span>[<a href="#RFC8200" class="cite xref">RFC8200</a>]</span>.  Use of these functions across the
+Internet depends in part on whether intermediate autonomous
+systems (ASes) forward packets carrying the corresponding headers.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2"><span>[<a href="#RFC7872" class="cite xref">RFC7872</a>]</span> reports measurements made in 2014 and 2015 on paths
+to public web, mail, and name servers.  Packet loss was observed
+for fragmented IPv6 packets and for packets carrying a Destination
+Options (Dst) or Hop-by-Hop Options (HBH) header.  Some of the
+drops appeared to occur outside the destination AS.  <span>[<a href="#RFC9098" class="cite xref">RFC9098</a>]</span>
+describes implementation constraints and operational practices
+that can lead to such drops.  <span>[<a href="#RFC9288" class="cite xref">RFC9288</a>]</span> provides guidance on
+filtering packets at transit routers based on the IPv6 extension
+headers and options they contain.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">Paths to several destination ASes can traverse the same
+intermediate AS.  The way that AS handles a particular extension
+header can therefore affect delivery to multiple networks.  As
+equipment and operational practices change, periodic measurements
+can document how reachability varies with the type, length, and
+contents of the extension header.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">This document reports the results of a survey conducted in
+September 2026 and additional measurements made in November 2026.
+It describes how reachability varied with extension header type
+and length (<a href="#reachability" class="auto internal xref">Section 2</a>) and with the values of the Routing
+Type and Option Type fields (<a href="#structure" class="auto internal xref">Section 3</a>).  For possible drops
+in transit, it identifies candidate ASes and estimates the number
+of downstream customer networks each serves (<a href="#scope" class="auto internal xref">Section 4</a>).<a href="#section-1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="survey">
-<section id="section-2">
-      <h2 id="name-measurement-overview">
-<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-measurement-overview" class="section-name selfRef">Measurement Overview</a>
-      </h2>
-<p id="section-2-1">The September 2026 survey used three sites, one each in China,
-France, and the United States.  Each site used ICMPv6 Echo
-Requests, TCP SYNs to port 22, and UDP datagrams to port 161.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">For each protocol, the site first collected traceroutes without
-extension headers.  Retaining up to three targets for each
-distinct sequence of networks limited repeated measurements of
-the same paths while preserving coverage of intermediate ASes
-(<a href="#details" class="auto internal xref">Appendix A</a>).  The reference paths to the 678,865 selected
-addresses traversed 4,091 intermediate ASes and reached 18,296
-destination ASes.<a href="#section-2-2" class="pilcrow">¶</a></p>
-<p id="section-2-3">On 24 September, each site tested the selected targets with
-47 variants of IPv6 extension headers.  Each variant specifies a
-header type, length, and set of field values.  A case refers to
-one target tested from one site with one protocol.<a href="#section-2-3" class="pilcrow">¶</a></p>
-<p id="section-2-4">To distinguish the effect of an extension header from that of
-packet size, the survey included two kinds of control packets.
-An ordinary packet without extension headers established baseline
-reachability.  Where applicable, a second control carried extra
-payload in place of the extension header so that the total packet
-length was the same (<a href="#details" class="auto internal xref">Appendix A</a>).<a href="#section-2-4" class="pilcrow">¶</a></p>
-<p id="section-2-5">To assess forwarding in transit, the survey counted a reply from
-any address in the destination AS as evidence that the packet
-had reached that AS.  This includes ICMPv6 errors from routers
-in the AS.  For each site, protocol, and variant or control,
-reachability is the percentage of selected targets for which the
-survey recorded such a reply.  Since the target populations and
-criteria for reachability differ from those in <span>[<a href="#RFC7872" class="cite xref">RFC7872</a>]</span>, the
-comparisons below use the controls from the 2026 survey.<a href="#section-2-5" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="observations">
-<section id="section-3">
-      <h2 id="name-observations">
-<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-observations" class="section-name selfRef">Observations</a>
-      </h2>
 <div id="reachability">
-<section id="section-3.1">
-        <h3 id="name-header-type-and-length">
-<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-header-type-and-length" class="section-name selfRef">Header Type and Length</a>
+<section id="section-2">
+      <h2 id="name-reachability-by-extension-h">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-reachability-by-extension-h" class="section-name selfRef">Reachability by Extension Header Type and Length</a>
+      </h2>
+<div id="survey">
+<section id="section-2.1">
+        <h3 id="name-scope-of-the-measurements">
+<a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-scope-of-the-measurements" class="section-name selfRef">Scope of the Measurements</a>
         </h3>
-<p id="section-3.1-1"><a href="#rates" class="auto internal xref">Table 1</a> compares Hop-by-Hop Options (HBH) and Destination Options
-(DST) at the 8-octet length used in <span>[<a href="#RFC7872" class="cite xref">RFC7872</a>]</span>.  It also shows
-how reachability changed as the DST header grew.  Each column
-gives the range across the three sites.  The number after a probe
-name gives the header length in octets or, for a control, the
-number of octets added to the baseline packet.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.1-1">The September 2026 survey covered 678,865 addresses selected from
+the IPv6 Hitlist <span>[<a href="#Hitlist" class="cite xref">Hitlist</a>]</span>.  Traceroutes from sites in China,
+France, and the United States to these addresses traversed 4,091
+intermediate ASes and reached 18,296 destination ASes.  These
+traceroutes used ordinary IPv6 packets, in which the upper-layer
+header immediately followed the IPv6 header.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.1-2">The three sites sent ICMPv6 Echo Requests, TCP segments to port 22
+with the SYN flag set, and UDP datagrams to port 161.  The 47
+variants tested differed in extension header type, length, or
+field values.  Ordinary packets served as controls (<a href="#details" class="auto internal xref">Appendix A</a>).
+Each combination of target, site, and protocol constituted one
+case.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
+<p id="section-2.1-3">Since the measurements concern forwarding in transit, any reply
+from the destination AS counts as evidence that the probe reached
+that AS.  This includes ICMPv6 errors from routers in that AS.
+For each site, protocol, and variant or control, reachability is
+the percentage of selected targets for which such a reply was
+received.  The target populations and the criteria for reachability
+differ from those in <span>[<a href="#RFC7872" class="cite xref">RFC7872</a>]</span>.  The comparisons below therefore
+use the 2026 controls.<a href="#section-2.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="forwarding-through-intermediate-autonomous-systems">
+<section id="section-2.2">
+        <h3 id="name-forwarding-through-intermed">
+<a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-forwarding-through-intermed" class="section-name selfRef">Forwarding through Intermediate Autonomous Systems</a>
+        </h3>
+<p id="section-2.2-1"><a href="#rates" class="auto internal xref">Table 1</a> shows the range of reachability across the three sites
+for each protocol.  The baseline is an ordinary IPv6 packet.
+The number following "HBH" or "Dst" gives the header length in
+octets.  For a control, the number gives the amount of payload
+added to the baseline packet, in octets.  Thus, "Dst 256" and
+"Control 256" have the same total length.  <a href="#headers" class="auto internal xref">Table 2</a> gives
+the results for each header at its smallest tested size.<a href="#section-2.2-1" class="pilcrow">¶</a></p>
 <span id="name-destination-as-reachability"></span><div id="rates">
 <table class="center" id="table-1">
           <caption>
@@ -1414,19 +1380,19 @@ number of octets added to the baseline packet.<a href="#section-3.1-1" class="pi
               <td class="text-left" rowspan="1" colspan="1">0 to 10.3</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">DST 8</td>
+              <td class="text-left" rowspan="1" colspan="1">Dst 8</td>
               <td class="text-left" rowspan="1" colspan="1">87.9 to 88.8</td>
               <td class="text-left" rowspan="1" colspan="1">90.7 to 92.5</td>
               <td class="text-left" rowspan="1" colspan="1">92.4 to 93.5</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">DST 128</td>
+              <td class="text-left" rowspan="1" colspan="1">Dst 128</td>
               <td class="text-left" rowspan="1" colspan="1">52.3 to 58.8</td>
               <td class="text-left" rowspan="1" colspan="1">65.8 to 69.3</td>
               <td class="text-left" rowspan="1" colspan="1">60.3 to 65.4</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">DST 256</td>
+              <td class="text-left" rowspan="1" colspan="1">Dst 256</td>
               <td class="text-left" rowspan="1" colspan="1">&lt;0.01 to 23.1</td>
               <td class="text-left" rowspan="1" colspan="1">&lt;0.01 to 32.0</td>
               <td class="text-left" rowspan="1" colspan="1">0 to 28.7</td>
@@ -1440,172 +1406,150 @@ number of octets added to the baseline packet.<a href="#section-3.1-1" class="pi
           </tbody>
         </table>
 </div>
-<p id="section-3.1-3">The two 8-octet headers carried the same PadN option.  At every
-site and with each protocol, reachability was higher for DST than
-for HBH.  For HBH, the survey recorded no destination AS replies
-at 16 octets and eight across all larger sizes tested.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
-<p id="section-3.1-4">For both DST and the Authentication Header (AH), the largest
-decrease in reachability between successive sizes tested occurred
-from 128 to 256 octets.  For Routing Headers with Routing Types 4
-and 127, it occurred from 136 to 264 octets.  This pattern held
-at all three sites for all three protocols.  The decreases ranged
-from 27.4 to 74.5 percentage points.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
-<p id="section-3.1-5">For DST and AH of 256 octets or more and Routing Types 4 and 127
-of 264 octets or more, reachability ranged from 22.8% to 35.8%
-from France and the United States.  At the site in China,
-reachability was below 0.004% for these variants.  All mapped
-reply addresses for these probes belonged to the source AS.
-Across all three sites, reachability for packets of the same
-length without extension headers ranged from 91.9% to 97.2%.<a href="#section-3.1-5" class="pilcrow">¶</a></p>
+<p id="section-2.2-3">The 8-octet HBH and Dst headers carried the same PadN option.
+At every site and for each protocol, reachability was lower for
+HBH (0% to 34.9%) than for Dst (87.9% to 93.5%).  For 16-octet
+HBH, reachability was 0%.  Across all larger HBH sizes, the
+survey recorded eight replies from destination ASes.<a href="#section-2.2-3" class="pilcrow">¶</a></p>
+<p id="section-2.2-4">One possible explanation for the lower reachability of HBH is
+that some legacy routers process these packets on the slow path,
+where they may be rate-limited or discarded
+(<span><a href="https://rfc-editor.org/rfc/rfc9288#section-3.5.1.5" class="relref">Section 3.5.1.5</a> of [<a href="#RFC9288" class="cite xref">RFC9288</a>]</span>).<a href="#section-2.2-4" class="pilcrow">¶</a></p>
+<p id="section-2.2-5">For Dst and the Authentication Header (AH), the largest decrease
+in reachability between successive lengths occurred from 128 to
+256 octets.  For Routing Types 4 and 127, it occurred from 136
+to 264 octets.  The same pattern held for all sites and
+protocols, with decreases of 27.4 to 74.5 percentage points.<a href="#section-2.2-5" class="pilcrow">¶</a></p>
+<p id="section-2.2-6">For Dst and AH of 256 octets or more and Routing Types 4 and 127
+of 264 octets or more, reachability was 22.8% to 35.8% from
+France and the United States and below 0.004% from China.  In
+China, all mapped replies to these probes came from the source
+AS.  Across the three sites, reachability for ordinary packets
+of the same total lengths was 91.9% to 97.2%.<a href="#section-2.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="scope">
-<section id="section-3.2">
-        <h3 id="name-possible-locations-of-loss-">
-<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-possible-locations-of-loss-" class="section-name selfRef">Possible Locations of Loss and Downstream Impact</a>
+<div id="header-lengths-at-which-replies-ceased">
+<section id="section-2.3">
+        <h3 id="name-header-lengths-at-which-rep">
+<a href="#section-2.3" class="section-number selfRef">2.3. </a><a href="#name-header-lengths-at-which-rep" class="section-name selfRef">Header Lengths at Which Replies Ceased</a>
         </h3>
-<p id="section-3.2-1">To investigate where packets might have been dropped, the analysis
-focused on targets for which the controls reached the destination
-AS and the probe with an extension header elicited no reply from
-that AS.  Of the 28,613,631 observations meeting these conditions,
-52.21% elicited no reply at all.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2-2">When the last reply is an ICMPv6 Time Exceeded message, the
-responding router and its next hop are both possible locations
-of loss (<span><a href="https://rfc-editor.org/rfc/rfc7872#appendix-B.1" class="relref">Appendix B.1</a> of [<a href="#RFC7872" class="cite xref">RFC7872</a>]</span>).  The present analysis
-compares the last reply with traceroutes taken before and after
-the survey.  Where the local sequence of networks agrees, it
-uses the reply and the neighboring hops to identify candidate
-ASes for the loss (<a href="#inference" class="auto internal xref">Appendix B</a>).<a href="#section-3.2-2" class="pilcrow">¶</a></p>
-<p id="section-3.2-3">For 4,515,745 observations (15.78% of the 28,613,631), the analysis
-identified candidate ASes and obtained customer counts for each
-candidate.  For an intermediate AS, the count includes its direct
-and indirect customer ASes.  The source and destination ASes each
-contribute zero because they are endpoints of the measured path
-(<a href="#providers" class="auto internal xref">Appendix B.2</a>).<a href="#section-3.2-3" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.2-4.1">
-            <p id="section-3.2-4.1.1">At the smallest tested sizes for all headers except HBH, the
-destination AS was a candidate in 50.2% to 95.0% of observations,
-depending on the header, site, and protocol.  Taking the largest
-customer count among the candidates for each observation gave
-medians of 141 to 4,822 ASes across these groups.<a href="#section-3.2-4.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-3.2-4.2">
-            <p id="section-3.2-4.2.1">For 8-octet HBH and the longer headers listed in <a href="#providers" class="auto internal xref">Appendix B.2</a>,
-the sites in France and the United States yielded 952,173
-observations with customer counts.  In 523,969 (55.03%), the
-lowest customer count was at or above the median for the same
-site, protocol, and variant, and all candidates were network
-service providers.  The 32 distinct sets of candidates for
-these observations comprised 14 providers with 7,171 to 56,627
-downstream customer ASes each.<a href="#section-3.2-4.2.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
+<p id="section-2.3-1">Follow-up measurements in November 2026 compared Dst, AH, and
+Routing Types 4 and 127 at the same lengths, in steps of 16
+octets.<a href="#section-2.3-1" class="pilcrow">¶</a></p>
+<p id="section-2.3-2">For 49 of the 60 selected targets, replies from the destination
+AS ceased between the same two lengths for all four headers in
+each of three rounds.  The interval varied by target.  For 23
+of these targets, it was 168 to 184 octets.  Ordinary packets
+of the same total lengths continued to elicit replies from the
+destination AS.<a href="#section-2.3-2" class="pilcrow">¶</a></p>
+<p id="section-2.3-3">A limit on the number of octets a router can inspect could
+account for the common interval across header types
+(<span><a href="https://rfc-editor.org/rfc/rfc9098#section-6" class="relref">Section 6</a> of [<a href="#RFC9098" class="cite xref">RFC9098</a>]</span>).  <span><a href="https://rfc-editor.org/rfc/rfc9288#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC9288" class="cite xref">RFC9288</a>]</span> recommends
+that operators be able to configure whether a router discards
+packets when it reaches this limit.<a href="#section-2.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="construction">
-<section id="section-3.3">
-        <h3 id="name-reachability-and-packet-con">
-<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-reachability-and-packet-con" class="section-name selfRef">Reachability and Packet Construction</a>
+<div id="ipv6-fragments">
+<section id="section-2.4">
+        <h3 id="name-ipv6-fragments">
+<a href="#section-2.4" class="section-number selfRef">2.4. </a><a href="#name-ipv6-fragments" class="section-name selfRef">IPv6 Fragments</a>
         </h3>
-<p id="section-3.3-1">The September survey compared Routing Types at a fixed header
-length.  Follow-up measurements on 3 and 4 November 2026 compared
-responses to different fragment sizes and Option Types and tested
-several header types at equal lengths (<a href="#comparisons" class="auto internal xref">Appendix C</a>).<a href="#section-3.3-1" class="pilcrow">¶</a></p>
-<div id="fragmentation">
-<section id="section-3.3.1">
-          <h4 id="name-fragmentation">
-<a href="#section-3.3.1" class="section-number selfRef">3.3.1. </a><a href="#name-fragmentation" class="section-name selfRef">Fragmentation</a>
-          </h4>
-<p id="section-3.3.1-1">An atomic fragment has a Fragment Offset of zero and the M flag
-clear <span>[<a href="#RFC6946" class="cite xref">RFC6946</a>]</span>.  Its reachability ranged from 85.2% to 90.1%,
-compared with 27.7% to 73.1% for an isolated first or last fragment.
-In a separate test that sent both fragments, the destination AS
-response rate rose from 88.9% to 95.5% as the data in the first
-fragment increased from 128 to 1,280 octets.<a href="#section-3.3.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.4-1">In the September 2026 survey, reachability ranged from 85.2% to
+90.1% for atomic fragments <span>[<a href="#RFC6946" class="cite xref">RFC6946</a>]</span> and from 27.7% to 73.1%
+when only the first or the last fragment was sent (<a href="#headers" class="auto internal xref">Table 2</a>).
+An atomic fragment can be processed on its own.  For a packet
+sent in two fragments, the destination needs both fragments for
+reassembly <span>[<a href="#RFC8200" class="cite xref">RFC8200</a>]</span>.  This requirement may explain part of
+the difference in reachability.<a href="#section-2.4-1" class="pilcrow">¶</a></p>
+<p id="section-2.4-2">In November 2026, both fragments were sent to selected targets.
+As the amount of data in the first fragment increased from 128
+to 1,280 octets, the destination AS response rate rose from
+88.9% to 95.5%.  This increase is consistent with checks on
+fragment size.<a href="#section-2.4-2" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="routing-header">
-<section id="section-3.3.2">
-          <h4 id="name-routing-header">
-<a href="#section-3.3.2" class="section-number selfRef">3.3.2. </a><a href="#name-routing-header" class="section-name selfRef">Routing Header</a>
-          </h4>
-<p id="section-3.3.2-1">At a Routing Header length of 24 octets, packets with Routing Type 127
-elicited replies from the destination AS more often than packets
-with Routing Type 4 at all three sites and with all three protocols.
-The difference ranged from 0.71 to 21.10 percentage points.
-Type 127 was unassigned at the time of the survey <span>[<a href="#IANA-IPv6" class="cite xref">IANA-IPv6</a>]</span>.
-Both probes set Segments Left to zero.  The type-specific data
-also differed.<a href="#section-3.3.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="structure">
+<section id="section-3">
+      <h2 id="name-extension-header-fields-and">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-extension-header-fields-and" class="section-name selfRef">Extension Header Fields and Reachability</a>
+      </h2>
+<div id="routing-type">
+<section id="section-3.1">
+        <h3 id="name-routing-type">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-routing-type" class="section-name selfRef">Routing Type</a>
+        </h3>
+<p id="section-3.1-1">The September 2026 survey compared 24-octet Routing Headers of
+Types 4 and 127.  The Segments Left field was zero in both
+headers.  Type 127 was unassigned at the time of the survey
+<span>[<a href="#IANA-IPv6" class="cite xref">IANA-IPv6</a>]</span>.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-2">At each site and for each protocol, reachability was higher for
+Type 127 than for Type 4.  The difference ranged from 0.71 to
+21.10 percentage points.  The Type 4 header carried the
+destination address, and the corresponding octets in the Type 127
+header were set to zero.  The difference in reachability could
+therefore reflect checks on the Routing Type field or on the
+type-specific data.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="option-type">
-<section id="section-3.3.3">
-          <h4 id="name-option-type">
-<a href="#section-3.3.3" class="section-number selfRef">3.3.3. </a><a href="#name-option-type" class="section-name selfRef">Option Type</a>
-          </h4>
-<p id="section-3.3.3-1">The tests compared PadN and an experimental Option Type in a
-16-octet HBH header, keeping the option data unchanged.  In 59
-cases, the destination AS replied to 8-octet HBH and to 16-octet
-HBH with the experimental option.  In 51 other cases, both probes
-elicited replies only from intermediate routers.  In both groups,
-16-octet HBH with PadN elicited no reply.<a href="#section-3.3.3-1" class="pilcrow">¶</a></p>
-<p id="section-3.3.3-2">For 256-octet DST, neither Option Type elicited a destination AS
-reply in 82 of 87 cases.<a href="#section-3.3.3-2" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="lengths">
-<section id="section-3.3.4">
-          <h4 id="name-comparing-header-types-at-e">
-<a href="#section-3.3.4" class="section-number selfRef">3.3.4. </a><a href="#name-comparing-header-types-at-e" class="section-name selfRef">Comparing Header Types at Equal Lengths</a>
-          </h4>
-<p id="section-3.3.4-1">To narrow down the intervals observed in <a href="#reachability" class="auto internal xref">Section 3.1</a>, the
-follow-up compared DST, AH, and Routing Types 4 and 127 at equal
-header lengths in steps of 16 octets.  For 49 of 60 selected
-targets, replies from the destination AS ceased between the same
-two lengths for all four variants in all three rounds.  The
-interval varied by target.  In 23 cases, all four variants elicited
-such replies at 168 octets and none did at 184 octets.  The
-controls of equal packet length continued to elicit replies from
-the destination AS.<a href="#section-3.3.4-1" class="pilcrow">¶</a></p>
-<p id="section-3.3.4-2">At each tested length, the upper-layer header began at the same
-offset in all four variants.  Lengthening the extension header
-moved the upper-layer header farther into the packet.  Adding
-padding to the control left that offset unchanged.  The observed
-intervals are consistent with a limit on the inspection depth of
-the forwarding hardware.  As described in <span><a href="https://rfc-editor.org/rfc/rfc9098#section-6" class="relref">Section 6</a> of [<a href="#RFC9098" class="cite xref">RFC9098</a>]</span>,
-a router may discard a packet if a field needed for a forwarding
-decision lies beyond the portion of the packet available to its
-lookup engine.<a href="#section-3.3.4-2" class="pilcrow">¶</a></p>
+<section id="section-3.2">
+        <h3 id="name-option-type">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-option-type" class="section-name selfRef">Option Type</a>
+        </h3>
+<p id="section-3.2-1">In the September survey, increasing the length of an HBH or Dst
+header also increased the amount of PadN padding.  In November
+2026, follow-up measurements changed the Option Type from PadN
+to the experimental value 0x1E <span>[<a href="#RFC4727" class="cite xref">RFC4727</a>]</span> while keeping the
+header length and option data fixed.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">In two groups of cases, 16-octet HBH probes with PadN went
+unanswered.  In 59 cases, replacing PadN with the experimental
+option restored replies from the destination AS, which had also
+replied to the 8-octet HBH probe.  In 51 others, only intermediate
+routers replied to the 8-octet probe and the modified 16-octet
+probe.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.2-3">Of the two Option Types, only PadN identifies the zero-filled
+data as padding.  Checks on the Option Type or on the amount of
+padding could therefore explain the change in responses to HBH.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.2-4">For 256-octet Dst, the destination AS response rate remained
+zero with both Option Types in 82 of the 87 cases.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
-</section>
-</div>
-<div id="operational-implications">
+<div id="scope">
 <section id="section-4">
-      <h2 id="name-operational-implications">
-<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-operational-implications" class="section-name selfRef">Operational Implications</a>
+      <h2 id="name-possible-locations-of-loss-">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-possible-locations-of-loss-" class="section-name selfRef">Possible Locations of Loss and Estimated Customer Counts</a>
       </h2>
-<p id="section-4-1"><span>[<a href="#RFC9288" class="cite xref">RFC9288</a>]</span> advises intermediate systems to permit packets carrying
-Destination Options, AH, or any of the Routing Types tested here.
-For HBH, the guidance distinguishes forwarding on the fast path
-from processing on the slow path, where legacy devices may
-rate-limit or discard packets.<a href="#section-4-1" class="pilcrow">¶</a></p>
-<p id="section-4-2">The intervals in <a href="#lengths" class="auto internal xref">Section 3.3.4</a> refer to extension header lengths.
-The number of octets a device needs to inspect also depends on
-the position of the field used in the forwarding decision.
-<span><a href="https://rfc-editor.org/rfc/rfc9288#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC9288" class="cite xref">RFC9288</a>]</span> describes a configuration option that
-determines whether a device discards packets when it reaches
-its inspection limit.<a href="#section-4-2" class="pilcrow">¶</a></p>
-<p id="section-4-3">A reply from an intermediate router establishes that a probe reached
-that router.  A missing reply may reflect packet loss, suppression
-of the reply, or loss on the return path.  Routing changes and load
-balancing can also cause probes with and without extension headers
-to follow different paths.  Interface counters or packet captures
-from a candidate AS can provide additional evidence about the
-location of a drop.<a href="#section-4-3" class="pilcrow">¶</a></p>
+<p id="section-4-1">In the September 2026 survey, some probes with extension headers
+went unanswered or elicited a reply from outside the destination
+AS, although that AS replied to all applicable controls.
+For 15.78% of these observations, the available data identified
+one or more ASes where loss may have occurred (candidate ASes)
+and provided an estimate of the number of downstream customer
+ASes each serves (<a href="#inference" class="auto internal xref">Appendix B</a>).<a href="#section-4-1" class="pilcrow">¶</a></p>
+<p id="section-4-2">For headers other than HBH at their smallest tested sizes,
+loss could have occurred in the destination AS itself in 50.2%
+to 95.0% of the observations with estimates, depending on the
+header, site, and protocol.  Across these groups, the median
+of the largest customer count per observation ranged from 141
+to 4,822 ASes.<a href="#section-4-2" class="pilcrow">¶</a></p>
+<p id="section-4-3">For 8-octet HBH and selected longer headers, estimates were
+available for 952,173 observations from France and the United
+States.  In 55.03% of these observations, all the candidate ASes
+came from a set of 14 network service providers.  The estimated
+number of downstream customer ASes per provider ranged from
+7,171 to 56,627.  The percentage includes only observations in
+which the smallest customer count among the candidates was at
+or above the median for the same header variant, site, and
+protocol (<a href="#providers" class="auto internal xref">Appendix B.3</a>).<a href="#section-4-3" class="pilcrow">¶</a></p>
+<p id="section-4-4">A drop in a provider's network could affect delivery to several
+destination ASes if their routes share the point of loss.
+The customer counts indicate the potential extent of this
+impact.  Interface counters or packet captures in a candidate
+AS can help determine whether and where loss occurred.<a href="#section-4-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="security-considerations">
@@ -1617,7 +1561,7 @@ location of a drop.<a href="#section-4-3" class="pilcrow">¶</a></p>
 The operational considerations for filtering packets with IPv6
 extension headers are discussed in <span>[<a href="#RFC9288" class="cite xref">RFC9288</a>]</span>.  The results are
 reported in aggregate to avoid identifying individual targets or
-attributing a filtering policy to a particular network.<a href="#section-5-1" class="pilcrow">¶</a></p>
+attributing packet loss to a particular network.<a href="#section-5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
@@ -1711,27 +1655,40 @@ attributing a filtering policy to a particular network.<a href="#section-5-1" cl
 </div>
 <div id="details">
 <section id="appendix-A">
-      <h2 id="name-survey-details">
-<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-survey-details" class="section-name selfRef">Survey Details</a>
+      <h2 id="name-measurement-methodology">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-measurement-methodology" class="section-name selfRef">Measurement Methodology</a>
       </h2>
 <div id="target-selection">
 <section id="appendix-A.1">
         <h3 id="name-target-selection">
 <a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-target-selection" class="section-name selfRef">Target Selection</a>
         </h3>
-<p id="appendix-A.1-1">The address pool contained 89.4 million addresses from the IPv6
-Hitlist <span>[<a href="#Hitlist" class="cite xref">Hitlist</a>]</span> collected from January through August 2026.
-Sampling up to 2,000 addresses per combination of BGP prefix and
-country yielded 12,202,919 addresses.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-2">Each site used Yarrp <span>[<a href="#Yarrp" class="cite xref">Yarrp</a>]</span> to collect traceroutes without
-extension headers for each protocol.  A path qualified if it included
-a reply from the destination AS and at least one mapped intermediate
-hop.  The survey grouped paths by the sequence of ASes and Internet
-exchange points up to the first reply from the destination AS.
-It omitted unmapped hops and collapsed consecutive occurrences of
-the same network.  For each sequence, it retained up to three
-targets, giving priority to paths with a higher fraction of mapped
-hops.  The reported percentages describe the selected targets.<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-1">From a common sample of the IPv6 Hitlist <span>[<a href="#Hitlist" class="cite xref">Hitlist</a>]</span>, each
+site selected targets separately for each protocol (<a href="#selection" class="auto internal xref">Figure 1</a>).<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<span id="name-selection-of-survey-targets"></span><div id="selection">
+<figure id="figure-1">
+          <div class="alignCenter art-ascii-art art-text artwork" id="appendix-A.1-2.1">
+<pre>IPv6 Hitlist (January to August 2026)  89.4 million addresses
+   |  Up to 2,000 per BGP prefix and country
+   v
+Common sample                            12,202,919 addresses
+   |  Up to three targets per qualifying path sequence
+   v
+Distinct targets                            678,865 addresses
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-selection-of-survey-targets" class="selfRef">Selection of Survey Targets</a>
+          </figcaption></figure>
+</div>
+<p id="appendix-A.1-3">Each site used Yarrp <span>[<a href="#Yarrp" class="cite xref">Yarrp</a>]</span> to trace paths with ordinary
+probes.  A path qualified if it included a mapped intermediate
+hop and a reply from the destination AS.<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-4">A path sequence lists ASes and Internet exchange points through
+the first destination AS reply, omitting unmapped hops and
+collapsing adjacent duplicates.  For each sequence, paths with
+a larger fraction of mapped hops took precedence.  Reachability
+refers to the selected targets.<a href="#appendix-A.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="probes-and-responses">
@@ -1739,24 +1696,28 @@ hops.  The reported percentages describe the selected targets.<a href="#appendix
         <h3 id="name-probes-and-responses">
 <a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-probes-and-responses" class="section-name selfRef">Probes and Responses</a>
         </h3>
-<p id="appendix-A.2-1">The 1,270,202 cases yielded 59,699,494 observations across the
-47 variants, in addition to the controls.
-<a href="#headers" class="auto internal xref">Table 2</a> gives the smallest size in octets and the number of
-sizes tested for each row.  The last column gives the range of
-reachability percentages at that smallest size across the nine
-combinations of site and protocol.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
-<span id="name-survey-coverage-and-reachab"></span><div id="headers">
+<p id="appendix-A.2-1">On 24 September 2026, the survey recorded 59,699,494 observations
+(1,270,202 cases x 47 variants) plus controls.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-2"><a href="#headers" class="auto internal xref">Table 2</a> lists the minimum header length and the number of
+lengths tested for each probe.  The last column gives the range
+of reachability at the minimum length across the nine combinations
+of measurement site and upper-layer protocol.<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-3">Lengths include the entire header except for Encapsulating
+Security Payload (ESP), for which the table gives the nominal
+length.  Shim6 denotes the Level 3 Multihoming Shim Protocol
+for IPv6.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
+<span id="name-extension-headers-tested-an"></span><div id="headers">
 <table class="center" id="table-2">
           <caption>
 <a href="#table-2" class="selfRef">Table 2</a>:
-<a href="#name-survey-coverage-and-reachab" class="selfRef">Survey Coverage and Reachability at the Smallest Size</a>
+<a href="#name-extension-headers-tested-an" class="selfRef">Extension Headers Tested and Reachability at Minimum Length</a>
           </caption>
 <thead>
             <tr>
-              <th class="text-left" rowspan="1" colspan="1">Header or fragment</th>
-              <th class="text-right" rowspan="1" colspan="1">Smallest size</th>
+              <th class="text-left" rowspan="1" colspan="1">Header or Fragment</th>
+              <th class="text-right" rowspan="1" colspan="1">Min (octets)</th>
               <th class="text-right" rowspan="1" colspan="1">Sizes</th>
-              <th class="text-right" rowspan="1" colspan="1">Range (%)</th>
+              <th class="text-right" rowspan="1" colspan="1">Reachability (%)</th>
             </tr>
           </thead>
           <tbody>
@@ -1767,25 +1728,25 @@ combinations of site and protocol.<a href="#appendix-A.2-1" class="pilcrow">¶</
               <td class="text-right" rowspan="1" colspan="1">0.0 to 34.9</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">DST</td>
+              <td class="text-left" rowspan="1" colspan="1">Dst</td>
               <td class="text-right" rowspan="1" colspan="1">8</td>
               <td class="text-right" rowspan="1" colspan="1">8</td>
               <td class="text-right" rowspan="1" colspan="1">87.9 to 93.5</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">Atomic fragment</td>
+              <td class="text-left" rowspan="1" colspan="1">Atomic Fragment</td>
               <td class="text-right" rowspan="1" colspan="1">8</td>
               <td class="text-right" rowspan="1" colspan="1">1</td>
               <td class="text-right" rowspan="1" colspan="1">85.2 to 90.1</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">First fragment only</td>
+              <td class="text-left" rowspan="1" colspan="1">First Fragment Only</td>
               <td class="text-right" rowspan="1" colspan="1">8</td>
               <td class="text-right" rowspan="1" colspan="1">1</td>
               <td class="text-right" rowspan="1" colspan="1">37.2 to 73.1</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">Last fragment only</td>
+              <td class="text-left" rowspan="1" colspan="1">Last Fragment Only</td>
               <td class="text-right" rowspan="1" colspan="1">8</td>
               <td class="text-right" rowspan="1" colspan="1">1</td>
               <td class="text-right" rowspan="1" colspan="1">27.7 to 58.6</td>
@@ -1809,7 +1770,7 @@ combinations of site and protocol.<a href="#appendix-A.2-1" class="pilcrow">¶</
               <td class="text-right" rowspan="1" colspan="1">84.8 to 89.3</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">Authentication Header</td>
+              <td class="text-left" rowspan="1" colspan="1">AH</td>
               <td class="text-right" rowspan="1" colspan="1">16</td>
               <td class="text-right" rowspan="1" colspan="1">7</td>
               <td class="text-right" rowspan="1" colspan="1">69.2 to 92.8</td>
@@ -1841,33 +1802,64 @@ combinations of site and protocol.<a href="#appendix-A.2-1" class="pilcrow">¶</
           </tbody>
         </table>
 </div>
-<p id="appendix-A.2-3">For HBH, DST, the Authentication Header, and Encapsulating Security
-Payload (ESP), successive sizes doubled up to 1,024 octets.  The
-Routing Headers for Types 4 and 127 were 24, 72, 136, 264, 520,
-and 1,032 octets long.  Sizes count all octets in the extension
-header except for ESP, for which the table gives the nominal size.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-4">Options headers contained zero-filled PadN options.  Routing Type 2
-used a Segments Left value of one.  At 24 octets, Types 2 and 4
-carried the target address, while Type 127 carried zeros.  The
-Authentication Header used synthetic authentication data.  The
-nominal ESP size included the upper-layer probe and opaque filler.
-The corresponding control was therefore longer.  These probes
-measured forwarding without establishing IPsec security associations.<a href="#appendix-A.2-4" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-5">The survey used the measurement tool described in <span>[<a href="#SixTravel" class="cite xref">6Travel</a>]</span>
-to vary the IPv6 Hop Limit <span>[<a href="#RFC8200" class="cite xref">RFC8200</a>]</span>.  It held the Flow Label,
-source port or ICMPv6 identifier, and upper-layer checksum fixed
-within a comparison.  Starting at 30, it searched Hop Limits
-from 1 through 30, allowing five seconds for a reply at each
-value tested.  Fragment reassembly timeouts were excluded
-<span>[<a href="#RFC4443" class="cite xref">RFC4443</a>]</span>.  The search stopped on a reply
-other than ICMPv6 Time Exceeded in transit.  Otherwise, it recorded
-the Time Exceeded reply at the highest responding Hop Limit, or
-silence if no reply arrived.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-6">The survey interleaved probes and controls, with at least one
-second between probes to the same target.  A project web page
-provided contact and opt-out information <span>[<a href="#RFC9511" class="cite xref">RFC9511</a>]</span>.<a href="#appendix-A.2-6" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-7">The <a href="https://github.com/ZedongJia/6Travel">6Travel source code</a>
-is available on GitHub.<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-5">HBH, Dst, AH, and ESP sizes doubled up to 1,024 octets.
+Routing Types 4 and 127 used lengths of 24, 72, 136, 264, 520,
+and 1,032 octets.  Type 2 carried the target address with
+Segments Left set to one.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-6">HBH and Dst used zero-filled PadN options, as in <span>[<a href="#RFC7872" class="cite xref">RFC7872</a>]</span>
+for the 8-octet headers.  Atomic fragments had Fragment Offset
+and the More Fragments flag set to zero <span>[<a href="#RFC6946" class="cite xref">RFC6946</a>]</span>.  AH used
+synthetic authentication data.  ESP carried the upper-layer
+probe and opaque filler.<a href="#appendix-A.2-6" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-7">The length control replaced the extension header with extra
+payload.  For ESP, this made the control longer by the size of
+the upper-layer probe, already included in the nominal ESP size.<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-8"><a href="https://github.com/ZedongJia/6Travel">6Travel</a> <span>[<a href="#SixTravel" class="cite xref">6Travel</a>]</span>
+varied the IPv6 Hop Limit <span>[<a href="#RFC8200" class="cite xref">RFC8200</a>]</span>, starting at 30 and
+searching within 1 to 30.  Each comparison held the Flow Label,
+source port or ICMPv6 identifier, and upper-layer checksum fixed.<a href="#appendix-A.2-8" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-9">The search allowed five seconds per Hop Limit and ignored
+fragment reassembly timeouts <span>[<a href="#RFC4443" class="cite xref">RFC4443</a>]</span>.  A reply other than
+ICMPv6 Time Exceeded in transit ended the search.  Otherwise,
+6Travel recorded the Time Exceeded reply at the highest
+responding Hop Limit, or silence if all attempts timed out.<a href="#appendix-A.2-9" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-10">Probes and controls were interleaved at least one second apart
+per target.  A project web page provided contact and opt-out
+information <span>[<a href="#RFC9511" class="cite xref">RFC9511</a>]</span>.<a href="#appendix-A.2-10" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="comparisons-on-selected-targets">
+<section id="appendix-A.3">
+        <h3 id="name-comparisons-on-selected-tar">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-comparisons-on-selected-tar" class="section-name selfRef">Comparisons on Selected Targets</a>
+        </h3>
+<p id="appendix-A.3-1">The September Routing Type comparison covered 1,201,707 cases
+with destination AS replies to both the baseline and the
+control with 24 octets of added payload.<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-2">The follow-up measurements on 3 and 4 November 2026 repeated
+the controls in each round.<a href="#appendix-A.3-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A.3-3.1">
+            <p id="appendix-A.3-3.1.1">For the length comparison, all four short headers elicited
+destination AS replies and all four long headers elicited
+Time Exceeded replies from the same intermediate address.
+A Type 127 scan from 24 to 264 octets identified adjacent
+lengths where replies changed.  All four headers were tested
+at those and neighboring lengths in steps of 16 octets.<a href="#appendix-A.3-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.3-3.2">
+            <p id="appendix-A.3-3.2.1">The last fragment carried 128 octets of data.  The first
+carried 128, 512, 1,024, or 1,280 octets including the
+upper-layer header.  Of 2,700 measurements (900 cases in
+three rounds), 2,082 met the control criteria for unfragmented
+packets and atomic fragments at all four sizes.<a href="#appendix-A.3-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.3-3.3">
+            <p id="appendix-A.3-3.3.1">Option tests used one PadN or several shorter PadN options
+with zero-filled data.  Both layouts reproduced the HBH
+results in both rounds.<a href="#appendix-A.3-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
 </section>
 </div>
 </section>
@@ -1877,118 +1869,115 @@ is available on GitHub.<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
       <h2 id="name-estimating-where-loss-may-h">
 <a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-estimating-where-loss-may-h" class="section-name selfRef">Estimating Where Loss May Have Occurred</a>
       </h2>
-<div id="candidate-ases">
+<div id="replies">
 <section id="appendix-B.1">
-        <h3 id="name-candidate-ases">
-<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-candidate-ases" class="section-name selfRef">Candidate ASes</a>
+        <h3 id="name-replies-from-intermediate-r">
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-replies-from-intermediate-r" class="section-name selfRef">Replies from Intermediate Routers</a>
         </h3>
-<p id="appendix-B.1-1">The analysis adapted the last responding router and next-hop
-heuristic in <span>[<a href="#RFC7872" class="cite xref">RFC7872</a>]</span>.  It considered only cases in which the
-destination AS replied to the ordinary probe and any applicable
-length control.  The site collected reference paths before and after
-the survey.  The earlier measurements ended 2.4 to 6.8 days before
-the survey, and the later ones began 1.1 to 11.8 hours afterwards.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
-<p id="appendix-B.1-2">Addresses were mapped to ASes using a routing table from 5 September
-2026.  At an Internet exchange point, an unambiguous match to a
-member interface in <span>[<a href="#PeeringDB" class="cite xref">PeeringDB</a>]</span> took precedence.  Where only the
-exchange prefix was known, both adjacent ASes were considered if
-the reference paths agreed on the adjacent hops.<a href="#appendix-B.1-2" class="pilcrow">¶</a></p>
-<p id="appendix-B.1-3">Both reference paths had to reach the destination AS and show a
-single occurrence of the network that sent the last reply.  The
-next distinct network had to be the same on both paths, with
-consecutive mapped IP hops at the boundary.  These two networks
-provided the initial candidates.<a href="#appendix-B.1-3" class="pilcrow">¶</a></p>
-<p id="appendix-B.1-4">For an ICMPv6 error other than Time Exceeded, the analysis retained
-only the responding AS when known.  For Time Exceeded, it compared
-the responding address with each reference path.  If the next reply
-came from the same AS, that AS alone was retained for that match,
-assuming that any intervening silent hops remained in the AS.
-Where the address was absent, the same reduction required both
-references to place the reported Hop Limit and the next hop in that
-AS, with any address matches consistent with that placement.<a href="#appendix-B.1-4" class="pilcrow">¶</a></p>
-<p id="appendix-B.1-5">The analysis combined the candidates from both paths.  For an
-external destination, it excluded the source AS if a probe with the
-same header variant and protocol from the same site had elicited
-a reply beyond that AS.  This assumes consistent source forwarding
-across targets.  The destination AS remained a candidate whenever
-it appeared in the resulting set.<a href="#appendix-B.1-5" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-1">Silence accounted for 52.21% of the 28,613,631 observations in
+<a href="#scope" class="auto internal xref">Section 4</a>.  The probe or reply may have been lost, or a router
+may have suppressed its reply.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-2">An ICMPv6 Time Exceeded reply establishes that the probe reached
+the responding router.  A probe with a larger Hop Limit may be
+dropped there or at the next hop (<span><a href="https://rfc-editor.org/rfc/rfc7872#appendix-B.1" class="relref">Appendix B.1</a> of [<a href="#RFC7872" class="cite xref">RFC7872</a>]</span>).<a href="#appendix-B.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-3">Ordinary traceroutes supplied the reference paths.  They ended
+2.4 to 6.8 days before the survey and resumed 1.1 to 11.8 hours
+afterwards.  Routing changes and load balancing can lead to
+different paths.<a href="#appendix-B.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="candidate-ases">
+<section id="appendix-B.2">
+        <h3 id="name-candidate-ases">
+<a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-candidate-ases" class="section-name selfRef">Candidate ASes</a>
+        </h3>
+<p id="appendix-B.2-1">The procedure adapts <span><a href="https://rfc-editor.org/rfc/rfc7872#appendix-B" class="relref">Appendix B</a> of [<a href="#RFC7872" class="cite xref">RFC7872</a>]</span>.  Let X be the
+network that sent the last reply and Y the next distinct network
+on the reference path.  Both paths must reach the
+destination AS, show X in a single sequence of mapped hops,
+and agree on Y.  The last hop in X and the first in Y must
+be consecutive IP hops.<a href="#appendix-B.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-2">The initial candidates are the ASes corresponding to X and Y.
+Address mapping used the routing table of 5 September 2026.
+At an Internet exchange point, an unambiguous member interface
+match in <span>[<a href="#PeeringDB" class="cite xref">PeeringDB</a>]</span> took precedence.  With a prefix match
+alone, both adjacent ASes were used if the paths agreed on
+the adjacent hops.<a href="#appendix-B.2-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-3">For ICMPv6 errors other than Time Exceeded, the replying AS,
+when known, is the sole candidate.<a href="#appendix-B.2-3" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-4">For Time Exceeded, <a href="#matches" class="auto internal xref">Figure 2</a> illustrates two matches to the
+same replying address.  Each letter denotes the AS of one IP
+hop.  Brackets mark the matching hop on each reference path.<a href="#appendix-B.2-4" class="pilcrow">¶</a></p>
+<span id="name-candidate-ases-for-a-time-e"></span><div id="matches">
+<figure id="figure-2">
+          <div class="alignCenter art-ascii-art art-text artwork" id="appendix-B.2-5.1">
+<pre>Reference path     AS at each hop           Candidates
+Before survey      ... [X] -- X -- Y ...    {X}
+After survey       ... [X] -- Y ...         {X, Y}
+Union                                       {X, Y}
+</pre>
+</div>
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
+<a href="#name-candidate-ases-for-a-time-e" class="selfRef">Candidate ASes for a Time Exceeded Reply</a>
+          </figcaption></figure>
+</div>
+<p id="appendix-B.2-6">A match contributes X alone if the next responding hop is also
+in X, assuming that any intervening silent hops remain in X.
+Otherwise, the initial candidates remain.<a href="#appendix-B.2-6" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-7">For a path lacking a match, the analysis uses the probe's Hop
+Limit h.  Retaining X alone requires replies from X at h and
+h+1 on both paths and agreement with any address matches.<a href="#appendix-B.2-7" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-8">The analysis takes the union over all matches on both paths.
+For targets outside the source AS, it removes that AS if a
+probe from the same site with the same variant and protocol
+elicited a reply beyond it.  This assumes consistent forwarding
+across targets.  The destination AS is retained when present.<a href="#appendix-B.2-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="providers">
-<section id="appendix-B.2">
+<section id="appendix-B.3">
         <h3 id="name-downstream-customer-counts">
-<a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-downstream-customer-counts" class="section-name selfRef">Downstream Customer Counts</a>
+<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-downstream-customer-counts" class="section-name selfRef">Downstream Customer Counts</a>
         </h3>
-<p id="appendix-B.2-1">For an intermediate AS, the analysis counted the direct and indirect
+<p id="appendix-B.3-1">An intermediate AS contributes the number of direct and indirect
 customer ASes in its 1 September 2026 customer cone <span>[<a href="#CAIDA" class="cite xref">CAIDA</a>]</span>,
-excluding the AS itself.  A source or destination AS contributes
-zero for that path because the estimate concerns transit to other
-networks.  The actual impact depends on which customer routes are
-subject to the restriction.<a href="#appendix-B.2-1" class="pilcrow">¶</a></p>
-<p id="appendix-B.2-2">The provider analysis in <a href="#scope" class="auto internal xref">Section 3.2</a> covered two groups of probes
-from France and the United States.<a href="#appendix-B.2-2" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-B.2-3.1">
-            <p id="appendix-B.2-3.1.1">Hop-by-Hop Options of 8 octets with all three protocols.<a href="#appendix-B.2-3.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-B.2-3.2">
-            <p id="appendix-B.2-3.2.1">Destination Options and Authentication Header of 256 octets or
-more, and Routing Types 4 and 127 of 264 octets or more, with TCP
-and UDP.<a href="#appendix-B.2-3.2.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-<p id="appendix-B.2-4">The median of the lowest customer counts was computed separately
-for each of the 54 combinations of site, protocol, and variant.
-Including ties yielded 524,021 observations at or above the median.
-In 523,969 of these, every candidate reported its type as a network
-service provider in <span>[<a href="#PeeringDB" class="cite xref">PeeringDB</a>]</span>.  Including the source AS wherever
-it had been removed, while keeping the same thresholds, reduced the
-share of the 952,173 observations from 55.03% to 51.88%.<a href="#appendix-B.2-4" class="pilcrow">¶</a></p>
+excluding itself.  The source and destination ASes contribute
+zero since the estimate concerns transit.<a href="#appendix-B.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.3-2">Counts were available for every candidate in 4,515,745 of the
+28,613,631 observations in <a href="#replies" class="auto internal xref">Appendix B.1</a> (15.78%).  Let C be the
+set of counts for one such observation.  Observations are
+grouped by header variant, site, and protocol.<a href="#appendix-B.3-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.3-3">For each header other than HBH at its smallest tested size,
+<a href="#scope" class="auto internal xref">Section 4</a> gives the range of group medians of max(C).<a href="#appendix-B.3-3" class="pilcrow">¶</a></p>
+<p id="appendix-B.3-4"><a href="#selection-counts" class="auto internal xref">Figure 3</a> shows the selection for 54 groups in
+France and the United States.  These include 8-octet HBH with
+all three protocols, and longer headers with TCP and UDP
+(Dst and AH from 256 octets, Routing Types 4 and 127 from
+264 octets).<a href="#appendix-B.3-4" class="pilcrow">¶</a></p>
+<span id="name-selection-for-the-provider-"></span><div id="selection-counts">
+<figure id="figure-3">
+          <div class="alignCenter art-ascii-art art-text artwork" id="appendix-B.3-5.1">
+<pre>Observations with complete counts                   952,173
+  min(C) &gt;= group median of min(C)                  524,021
+    All candidates are network service providers    523,969
+
+             Share = 523,969 / 952,173 = 55.03%
+</pre>
+</div>
+<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
+<a href="#name-selection-for-the-provider-" class="selfRef">Selection for the Provider Analysis</a>
+          </figcaption></figure>
+</div>
+<p id="appendix-B.3-6">Network types came from <span>[<a href="#PeeringDB" class="cite xref">PeeringDB</a>]</span>.  The 32 distinct
+candidate sets comprised 14 providers.  Restoring the excluded
+source ASes while holding the thresholds fixed reduced the
+share to 51.88%.<a href="#appendix-B.3-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-</section>
-</div>
-<div id="comparisons">
-<section id="appendix-C">
-      <h2 id="name-details-of-the-comparisons">
-<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-details-of-the-comparisons" class="section-name selfRef">Details of the Comparisons</a>
-      </h2>
-<p id="appendix-C-1">Each round of follow-up measurements repeated the corresponding
-controls.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-C-2.1">
-          <p id="appendix-C-2.1.1"><strong>Fragments.</strong> The last fragment carried 128 octets of data.  The
-first carried 128, 512, 1,024, or 1,280 octets, including the
-upper-layer header.  Each size had unfragmented and atomic fragment
-controls.  Of 900 cases measured three times, 2,082 of the 2,700
-measurements met the control criteria at all four sizes.<a href="#appendix-C-2.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.2">
-          <p id="appendix-C-2.2.1"><strong>Routing Types.</strong> In 1,201,707 of the 1,270,202 survey cases, both
-the baseline and the control with 24 octets of added payload
-elicited destination AS replies.  The comparison used these cases.<a href="#appendix-C-2.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.3">
-          <p id="appendix-C-2.3.1"><strong>Options.</strong> The tests used one PadN option or several shorter
-ones.  In each layout, only the Option Type changed to 0x1E
-<span>[<a href="#RFC4727" class="cite xref">RFC4727</a>]</span>.  The option data remained zero-filled.  Both layouts
-gave the same outcome in both rounds for the 59 and 51 HBH cases
-in <a href="#construction" class="auto internal xref">Section 3.3</a>.<a href="#appendix-C-2.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-C-2.4">
-          <p id="appendix-C-2.4.1"><strong>Lengths.</strong> The 60 selected cases had elicited destination AS
-replies with short headers and a Time Exceeded reply from a common
-intermediate address with longer headers.  A first pass with
-Routing Type 127 identified adjacent lengths on a grid from 24
-to 264 octets in steps of 16.  Three rounds tested the four
-headers at these and neighboring lengths, with controls of the
-same total packet length.<a href="#appendix-C-2.4.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-D">
+<section id="appendix-C">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
