@@ -1,6 +1,6 @@
 <!-- regenerate: off -->
 
-# Observations on the Reachability of IPv6 Packets with Extension Headers
+# Observations on the Forwarding of IPv6 Packets with Extension Headers through Intermediate Autonomous Systems
 
 This repository contains the [source of the individual Internet-Draft](draft-zedongjia-v6ops-ipv6eh-measurement.md)
 `draft-zedongjia-v6ops-ipv6eh-measurement`, prepared for discussion in
